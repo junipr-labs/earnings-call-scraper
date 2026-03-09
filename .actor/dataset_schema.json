@@ -1,0 +1,184 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "ticker": {
+        "type": "string",
+        "title": "Ticker Symbol",
+        "description": "Stock ticker symbol (e.g. AAPL)"
+      },
+      "companyName": {
+        "type": "string",
+        "title": "Company Name",
+        "description": "Full company name"
+      },
+      "cik": {
+        "type": ["string", "null"],
+        "title": "SEC CIK Number",
+        "description": "SEC EDGAR CIK identifier, if known"
+      },
+      "quarter": {
+        "type": "string",
+        "title": "Fiscal Quarter",
+        "description": "Fiscal quarter of the earnings call (e.g. Q1 2025)"
+      },
+      "fiscalYear": {
+        "type": "integer",
+        "title": "Fiscal Year",
+        "description": "Fiscal year of the earnings call"
+      },
+      "callDate": {
+        "type": "string",
+        "title": "Call Date",
+        "description": "ISO 8601 date of the earnings call"
+      },
+      "callType": {
+        "type": "string",
+        "title": "Call Type",
+        "description": "Type of call: earnings, guidance, or special"
+      },
+      "source": {
+        "type": "string",
+        "title": "Source",
+        "description": "Source website: motley_fool, seeking_alpha, or sec_edgar"
+      },
+      "sourceUrl": {
+        "type": "string",
+        "title": "Source URL",
+        "description": "URL of the original transcript page"
+      },
+      "transcript": {
+        "type": "object",
+        "title": "Transcript",
+        "description": "Parsed transcript with full text and structured sections",
+        "properties": {
+          "fullText": {
+            "type": ["string", "null"],
+            "description": "Complete transcript text (null when includeFullText=false)"
+          },
+          "wordCount": {
+            "type": "integer",
+            "description": "Word count of the transcript"
+          },
+          "sections": {
+            "type": "object",
+            "description": "Structured sections of the transcript",
+            "properties": {
+              "operatorIntro": {
+                "type": ["string", "null"],
+                "description": "Operator introduction text"
+              },
+              "preparedRemarks": {
+                "type": "array",
+                "description": "Prepared remarks, split by speaker",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "speaker": { "type": "string" },
+                    "title": { "type": "string" },
+                    "affiliation": { "type": "string" },
+                    "text": { "type": "string" }
+                  }
+                }
+              },
+              "questionAndAnswer": {
+                "type": "array",
+                "description": "Q&A exchanges between analysts and executives",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "questionSpeaker": { "type": "string" },
+                    "questionAffiliation": { "type": "string" },
+                    "questionText": { "type": "string" },
+                    "answerSpeaker": { "type": "string" },
+                    "answerTitle": { "type": "string" },
+                    "answerText": { "type": "string" }
+                  }
+                }
+              },
+              "closingRemarks": {
+                "type": ["string", "null"],
+                "description": "Closing remarks text"
+              }
+            }
+          }
+        }
+      },
+      "participants": {
+        "type": "array",
+        "title": "Participants",
+        "description": "Identified call participants: executives, analysts, and operator",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "title": { "type": ["string", "null"] },
+            "affiliation": { "type": "string" },
+            "role": { "type": "string" }
+          }
+        }
+      },
+      "metrics": {
+        "type": "array",
+        "title": "Financial Metrics",
+        "description": "Extracted financial metrics mentioned in the transcript",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "value": { "type": "string" },
+            "period": { "type": ["string", "null"] },
+            "context": { "type": "string" }
+          }
+        }
+      },
+      "forwardLookingStatements": {
+        "type": "array",
+        "title": "Forward-Looking Statements",
+        "description": "Detected forward-looking statements (guidance, outlook, targets)",
+        "items": {
+          "type": "object",
+          "properties": {
+            "statement": { "type": "string" },
+            "speaker": { "type": "string" },
+            "category": { "type": "string" }
+          }
+        }
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped At",
+        "description": "ISO 8601 timestamp when this transcript was scraped"
+      },
+      "errors": {
+        "type": "array",
+        "title": "Errors",
+        "description": "Non-fatal errors or warnings encountered during scraping",
+        "items": { "type": "string" }
+      }
+    },
+    "required": ["ticker", "companyName", "quarter", "source", "scrapedAt"]
+  },
+  "views": {
+    "overview": {
+      "title": "Earnings Call Transcripts",
+      "description": "Overview of scraped earnings call transcripts",
+      "transformation": {
+        "fields": ["ticker", "companyName", "quarter", "callDate", "source", "sourceUrl"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "ticker": { "label": "Ticker", "format": "text" },
+          "companyName": { "label": "Company", "format": "text" },
+          "quarter": { "label": "Quarter", "format": "text" },
+          "callDate": { "label": "Call Date", "format": "text" },
+          "source": { "label": "Source", "format": "text" },
+          "sourceUrl": { "label": "Source URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

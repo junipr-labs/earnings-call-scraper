@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "earnings-call-scraper",
+  "title": "Earnings Call Transcripts Scraper",
+  "description": "Scrape earnings call transcripts from Motley Fool, Seeking Alpha, and SEC EDGAR. Get structured JSON with speaker identification, Q&A parsing, financial metric extraction, and forward-looking statement detection.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "environmentVariables": {},
+  "meta": {
+    "categories": ["FINANCE", "DEVELOPER_TOOLS"],
+    "defaultRunOptions": {
+      "build": "latest",
+      "memoryMbytes": 1024,
+      "timeoutSecs": 600
+    }
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@junipr/earnings-call-scraper",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Scrape earnings call transcripts from Motley Fool, Seeking Alpha, and SEC EDGAR. Returns structured JSON with speaker identification, Q&A parsing, financial metric extraction, and forward-looking statement detection.",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "node dist/main.js",
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "apify": "^3.2.0",
+    "crawlee": "^3.11.0",
+    "cheerio": "^1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^20.0.0"
+  },
+  "author": "Jesse Eldridge <dev@junipr.io>",
+  "license": "MIT"
+}

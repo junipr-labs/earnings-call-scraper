@@ -1,0 +1,122 @@
+{
+  "title": "Earnings Call Scraper Input",
+  "description": "Configure which companies to search and how to parse their earnings call transcripts. Zero-config: just provide ticker symbols. Defaults to AAPL and MSFT.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "tickers": {
+      "title": "Ticker Symbols",
+      "description": "Stock ticker symbols to search for (e.g. [\"AAPL\", \"MSFT\", \"GOOGL\"]). Max 50. Leave empty to use defaults.",
+      "type": "array",
+      "default": ["AAPL", "MSFT"],
+      "items": { "type": "string" },
+      "editor": "stringList"
+    },
+    "companyNames": {
+      "title": "Company Names",
+      "description": "Company names to search for as fallback when ticker lookup fails (e.g. [\"Apple Inc.\", \"Microsoft\"]).",
+      "type": "array",
+      "default": [],
+      "items": { "type": "string" },
+      "editor": "stringList"
+    },
+    "cikNumbers": {
+      "title": "SEC CIK Numbers",
+      "description": "SEC CIK numbers for direct EDGAR lookup (e.g. [\"0000320193\"] for Apple). Use for precise company identification.",
+      "type": "array",
+      "default": [],
+      "items": { "type": "string" },
+      "editor": "stringList"
+    },
+    "quarters": {
+      "title": "Quarter Filter",
+      "description": "Filter transcripts by fiscal quarter (e.g. [\"Q1 2025\", \"Q4 2024\"]). Leave empty for all available quarters.",
+      "type": "array",
+      "default": [],
+      "items": { "type": "string" },
+      "editor": "stringList"
+    },
+    "fiscalYears": {
+      "title": "Fiscal Year Filter",
+      "description": "Filter transcripts by fiscal year (e.g. [2024, 2025]). Leave empty for all available years.",
+      "type": "array",
+      "default": [],
+      "items": { "type": "string" },
+      "editor": "stringList"
+    },
+    "maxTranscriptsPerCompany": {
+      "title": "Max Transcripts Per Company",
+      "description": "Maximum number of transcripts to retrieve per company. Min: 1, Max: 20.",
+      "type": "integer",
+      "default": 4,
+      "minimum": 1,
+      "maximum": 20,
+      "editor": "number"
+    },
+    "dateFrom": {
+      "title": "Date From",
+      "description": "Only include transcripts from this date onward (ISO 8601, e.g. \"2024-01-01\").",
+      "type": "string",
+      "default": "",
+      "editor": "textfield"
+    },
+    "dateTo": {
+      "title": "Date To",
+      "description": "Only include transcripts up to this date (ISO 8601, e.g. \"2025-12-31\").",
+      "type": "string",
+      "default": "",
+      "editor": "textfield"
+    },
+    "sources": {
+      "title": "Sources",
+      "description": "Sources to scrape transcripts from. Options: motley_fool, seeking_alpha, sec_edgar.",
+      "type": "array",
+      "default": ["motley_fool", "sec_edgar"],
+      "items": { "type": "string" },
+      "editor": "stringList"
+    },
+    "preferredSource": {
+      "title": "Preferred Source",
+      "description": "Primary source to try first. Falls back to other sources if unavailable.",
+      "type": "string",
+      "enum": ["motley_fool", "seeking_alpha", "sec_edgar"],
+      "default": "motley_fool",
+      "editor": "select"
+    },
+    "extractMetrics": {
+      "title": "Extract Financial Metrics",
+      "description": "Extract mentioned financial metrics (revenue, EPS, gross margin, operating income, guidance).",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "extractForwardLooking": {
+      "title": "Extract Forward-Looking Statements",
+      "description": "Flag forward-looking statements (guidance, outlook, expectations, targets).",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "includeFullText": {
+      "title": "Include Full Transcript Text",
+      "description": "Include the complete transcript text in output. Set to false for metadata-only runs (smaller output).",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "splitBySpeaker": {
+      "title": "Split By Speaker",
+      "description": "Parse transcript into per-speaker segments with Q&A identification.",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "description": "Residential proxy is required — Motley Fool and SEC EDGAR block datacenter IPs. Apify paid plans include residential proxy. Free-plan users: provide your own residential proxy URL.",
+      "type": "object",
+      "default": { "useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"] },
+      "editor": "proxy"
+    }
+  }
+}

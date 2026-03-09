@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Earnings Call Scraper Output",
+  "description": "Structured earnings call transcripts with speaker identification, Q&A parsing, financial metric extraction, forward-looking statements, and a run summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Transcripts Dataset",
+      "description": "Scraped earnings call transcripts as structured JSON objects — one item per transcript.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
